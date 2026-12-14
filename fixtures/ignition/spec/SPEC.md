@@ -6,7 +6,7 @@ This specification targets Ignition 8.3.10 REST `tags/export` JSON and Mímir co
 
 All directory files were read. Only `dev-1/export.json` supplies evidence for the dev-1 answer key. The scenario input and resource files illustrate export behavior but do not repair omissions in that export. No sources outside this directory were consulted.
 
-Each rule below is a versioned interpretation-profile rule, with prefix `ignition83.` and version `1.0.0`. An implementation must declare these rules, supported input/version, limits, and known gaps. An unsupported product version is refused. Duplicate JSON keys, invalid Unicode, and malformed required structure are invalid input; resource-limit failures are refusals, not silently truncated snapshots.
+Each rule below is a versioned interpretation-profile rule, with prefix `ignition83.` and version `1.2.0`. An implementation must declare these rules, supported input/version, limits, and known gaps. An unsupported product version is refused. Duplicate JSON keys, invalid Unicode, and malformed required structure are invalid input; resource-limit failures are refusals, not silently truncated snapshots.
 
 **Reason:** Both independent answer-key authors and interpreter authors need the same bounded, reproducible interpretation.
 
