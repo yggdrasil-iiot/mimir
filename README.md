@@ -10,7 +10,7 @@ Mimir (read) ───┼─▶ Tyr (author mappings) ─▶ Bifrost (govern)   
                 └─▶ Bifrost (reconcile governed vs current)      reconciliation — planned
 ```
 
-입력 형식당 리더(reader)는 하나다. 현장에 이미 가동 중인 소스는 여기서만 해석하고 다른 곳에서는 해석하지 않으며, 다른 앱은 Mimir가 발행한 데이터를 소비한다. 첫 번째 벤더 인터프리터는 구현을 마쳤다: Ignition 8.3.10 REST `tags/export` JSON, 오프라인 입력; 해석 스냅샷 계약 1.1.0, 네임스페이스 `ignition83`, 규칙 버전 1.2.0, 인터프리터 0.3.0. Tyr (Týr)는 간선(edge) 접근(read/write/event)과 노드 상태를 포함해 계약 1.0.0과 1.1.0의 해석 스냅샷을 읽으며, Bifrost 조정(reconciliation)은 예정이다. [설계 노트](docs/VENDOR-INTERPRETATION.md)를 참고한다.
+입력 형식당 리더(reader)는 하나다. 현장에 이미 가동 중인 소스는 여기서만 해석하고 다른 곳에서는 해석하지 않으며, 다른 앱은 Mimir가 발행한 데이터를 소비한다. 첫 번째 벤더 인터프리터는 구현을 마쳤다: Ignition 8.3.10 REST `tags/export` JSON, 오프라인 입력; 해석 스냅샷 계약 1.1.0, 네임스페이스 `ignition83`, 규칙 버전 1.2.0, 인터프리터 0.3.0. Tyr (Týr)는 간선(edge) 접근(read/write/event)과 노드 상태를 포함해 계약 1.0.0과 1.1.0의 해석 스냅샷을 읽으며, Bifrost에는 자체 어댑터가 읽은 벤더 내보내기 파일을 비교하는 `gates model-reconcile`이 이미 있으며, Mimir의 해석 스냅샷을 입력으로 받는 Bifrost 조정(reconciliation)은 예정이다. [설계 노트](docs/VENDOR-INTERPRETATION.md)를 참고한다.
 
 Mimir는 기준 모델 소유권의 *생산* 계층이고, **권한은 여전히 Bifrost에 있다**(받아들이기, 버전 관리, 공식 레지스트리 원장 역할). Mimir는 제안만 한다. 도출된 정의는 Bifrost 게이트의 거버넌스를 거치기 전까지 기준 정의가 아니다. 구체적으로 Mimir는 다음과 같이 동작한다.
 
@@ -60,7 +60,7 @@ java -jar target/mimir.jar ignition-score <export.json> <key.json> --product-ver
 
 ## 의존성
 
-Eclipse Milo 1.1.8 (OPC-UA 클라이언트) · Jackson 2.17.
+Eclipse Milo 1.1.8 (OPC-UA 클라이언트) · Jackson 2.17 · networknt json-schema-validator 1.5.1 (해석 계약 검증).
 
 ## 라이선스
 
