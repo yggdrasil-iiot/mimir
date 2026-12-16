@@ -50,3 +50,9 @@ jobs:
       - name: 'Gate — browse an OPC-UA type, derive, and have Bifrost admit it'
         working-directory: mimir
         run: bash scripts/run-mimir-gate.sh
+
+      # Clones Bifrost at the commit pinned in the script into build/p2/bifrost and runs its gates jar as a
+      # separate process. Fails on any skipped P2 test: a skip is BLOCKED, not PASS.
+      - name: 'P2 regression — MI-01 Bifrost schema gate at a pinned commit, MI-02 pinned documents'
+        working-directory: mimir
+        run: bash scripts/run-p2-regression-gate.sh

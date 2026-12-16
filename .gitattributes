@@ -8,3 +8,5 @@ ignition-lab/scenarios/** -text
 fixtures/ignition/** -text
 # Line2 definition candidates are pinned byte for byte by consumers.
 fixtures/line2/** -text
+# P2 regression fixtures are pinned by SHA-256 and copied byte for byte by consumers.
+fixtures/p2/** -text
