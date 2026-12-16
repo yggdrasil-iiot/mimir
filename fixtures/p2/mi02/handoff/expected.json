@@ -1,0 +1,18 @@
+{
+  "check" : "checkPinned(snapshot, bundle, profile)",
+  "variants" : {
+    "valid" : {
+      "outcome" : "accept"
+    },
+    "body-tampered" : {
+      "outcome" : "refuse",
+      "code" : "digest.mismatch",
+      "changed" : "interpretation-snapshot.json body.nativeNodes[0].nativeId; digest not recomputed"
+    },
+    "ref-broken" : {
+      "outcome" : "refuse",
+      "code" : "pin.bundle-mismatch",
+      "changed" : "source-bundle.json body.artifacts[0].obtained.at; bundle digest recomputed, snapshot bundleRef unchanged"
+    }
+  }
+}

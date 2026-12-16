@@ -1,0 +1,11 @@
+{
+  "description": "MI-01 expected derivation of mixer-type-browse.json, written by hand: name, type (Sparkplug MetricDataType literal), range, semanticId per member, in browse order.",
+  "templateRef": "Line1-Mixer",
+  "version": "1.0.0",
+  "members": [
+    { "name": "Rpm", "type": "Double", "range": { "low": 0.0, "high": 3000.0 }, "semanticId": "urn:bifrost:sem:Mixer/Rpm" },
+    { "name": "Temp", "type": "Double", "range": { "low": 0.0, "high": 450.0 }, "semanticId": "urn:bifrost:sem:Mixer/Temp" },
+    { "name": "Running", "type": "Boolean", "range": null, "semanticId": "urn:bifrost:sem:Mixer/Running" },
+    { "name": "Secret", "type": "Double", "range": null, "semanticId": "urn:bifrost:sem:Mixer/Secret" }
+  ]
+}

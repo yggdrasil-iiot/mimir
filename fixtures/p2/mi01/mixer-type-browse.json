@@ -1,0 +1,12 @@
+{
+  "description": "Fixed OPC UA model for MI-01: the browse facts of MixerType as Bifrost's embedded sim exposes it (sim/src/main/java/yggdrasil/bifrost/sim/EmbeddedMiloSim.java at 80ff838202fa2a7d07e44ee8dc066420cf35c5db). dataTypeId is the OPC UA built-in type id: 11 Double, 1 Boolean.",
+  "typeBrowseName": "MixerType",
+  "templateRef": "Line1-Mixer",
+  "version": "1.0.0",
+  "members": [
+    { "name": "Rpm", "dataTypeId": 11, "low": 0.0, "high": 3000.0, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Rpm", "dataTypeNodeId": "i=11" },
+    { "name": "Temp", "dataTypeId": 11, "low": 0.0, "high": 450.0, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Temp", "dataTypeNodeId": "i=11" },
+    { "name": "Running", "dataTypeId": 1, "low": null, "high": null, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Running", "dataTypeNodeId": "i=1" },
+    { "name": "Secret", "dataTypeId": 11, "low": null, "high": null, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Secret", "dataTypeNodeId": "i=11" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "MI-01 negative input: the fixed model with one change, the data type of the required member Rpm (11 Double -> 6 Int32), proposed as 1.1.0. Every other fact is identical to mixer-type-browse.json.",
+  "typeBrowseName": "MixerType",
+  "templateRef": "Line1-Mixer",
+  "version": "1.1.0",
+  "members": [
+    { "name": "Rpm", "dataTypeId": 6, "low": 0.0, "high": 3000.0, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Rpm", "dataTypeNodeId": "i=6" },
+    { "name": "Temp", "dataTypeId": 11, "low": 0.0, "high": 450.0, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Temp", "dataTypeNodeId": "i=11" },
+    { "name": "Running", "dataTypeId": 1, "low": null, "high": null, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Running", "dataTypeNodeId": "i=1" },
+    { "name": "Secret", "dataTypeId": 11, "low": null, "high": null, "nodeId": "nsu=urn:bifrost:opcua:sim;s=MixerType.Secret", "dataTypeNodeId": "i=11" }
+  ]
+}

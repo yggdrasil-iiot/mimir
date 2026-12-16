@@ -1,0 +1,8 @@
+{
+  "file": "bifrost-definition.schema.json",
+  "repository": "yggdrasil-iiot/bifrost",
+  "commit": "80ff838202fa2a7d07e44ee8dc066420cf35c5db",
+  "path": "core/src/main/resources/schema/definition.schema.json",
+  "sha256": "de22d6768161351de2c0845446db7a6d470f21b8e09dc171bdb4238bdeff8371",
+  "note": "Byte copy of the committed blob (LF). Check: git -C <bifrost> cat-file -p <commit>:<path> | sha256sum"
+}
