@@ -12,13 +12,14 @@
 #
 #   bash scripts/run-p2-regression-gate.sh            # expect: [GATE] PASS run-p2-regression-gate.sh
 #   BIFROST_DIR=/path/to/clone bash scripts/run-p2-regression-gate.sh
+#   BIFROST_COMMIT=<full sha> bash scripts/run-p2-regression-gate.sh   # another Bifrost commit, e.g. an integration lock
 #
 # Exit codes: 0 PASS, 1 FAIL, 3 BLOCKED (a prerequisite is missing; never reported as PASS).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BIFROST_REPO="${BIFROST_REPO:-https://github.com/yggdrasil-iiot/bifrost.git}"
-BIFROST_COMMIT="80ff838202fa2a7d07e44ee8dc066420cf35c5db"
+BIFROST_COMMIT="${BIFROST_COMMIT:-80ff838202fa2a7d07e44ee8dc066420cf35c5db}"
 BIFROST_DIR="${BIFROST_DIR:-build/p2/bifrost}"
 SCHEMA_PATH="core/src/main/resources/schema/definition.schema.json"
 PY="${PYTHON:-python3}"
