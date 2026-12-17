@@ -28,6 +28,14 @@ EXPECTED_TESTS=12   # Mi01DefinitionRegressionTest 5 + Mi02PinnedDocumentsTest 7
 fail()    { echo "[GATE] FAIL: $*"; exit 1; }
 blocked() { echo "[GATE] BLOCKED: $*"; exit 3; }
 
+# A Python that cannot run (for example the Windows "python3" app alias, which prints "Python" and
+# exits non-zero) is a missing prerequisite, not a digest mismatch in step 3.
+if [ -z "${PYTHON:-}" ] && ! python3 -c "import sys" >/dev/null 2>&1 && python -c "import sys" >/dev/null 2>&1; then
+  PY=python
+fi
+$PY -c "import hashlib, json, sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" >/dev/null 2>&1 \
+  || blocked "no working Python 3.8+ as '$PY' (set PYTHON)"
+
 echo "[GATE] step 0: Bifrost at $BIFROST_COMMIT"
 if [ ! -d "$BIFROST_DIR/.git" ]; then
   mkdir -p "$(dirname "$BIFROST_DIR")"
