@@ -50,6 +50,14 @@ java -jar target/mimir.jar ignition-score <export.json> <key.json> --product-ver
 
 `scripts/run-mimir-gate.sh`는 Bifrost 시뮬레이터의 OPC-UA 서버를 기동하고, Mimir로 `MixerType`을 실시간 도출한 뒤, Bifrost의 `gates schema` jar를 실행해 게이트가 도출된 정의를 받아들여 승격하고 호환성을 깨는 재도출은 거부함을 증명한다. 공유 코드는 없다. 두 저장소는 빌드된 jar와 도출된 JSON 바이트로만 연동한다.
 
+`scripts/run-p2-regression-gate.sh`는 `MI-01`과 `MI-02`의 Mimir 쪽을 검증하는 P2 회귀 게이트이며 CI의 마지막 단계에서 실행된다. `MI-01`에서는 두 차례 따로 도출한 JSON이 바이트 단위로 같고 고정된 Bifrost 스키마 사본 검증을 통과하며, Bifrost `gates schema --promote`가 호환되지 않는 타입 변경을 거부하는지 확인한다. `MI-02`에서는 Ignition 원본 SHA-256이 입력 매니페스트, 스냅샷, 번들과 일치하고 재빌드 결과가 고정 문서와 같으며, 변조되거나 깨진 전달 세트는 전달 파일 0개로 거부되는지 확인한다. 게이트는 고정 커밋(환경 변수 `BIFROST_COMMIT`으로 변경 가능)에서 Bifrost gates jar를 빌드하고, 스키마 사본이 Bifrost 파일과 바이트 단위로 같은지 대조한 뒤 테스트 12개를 모두 돌려 건너뛴 테스트도 실패로 처리하며 `SHA256SUMS`를 검증한다.
+
+```sh
+bash scripts/run-p2-regression-gate.sh
+```
+
+종료 코드는 0이면 통과, 1이면 실패, 3이면 `BLOCKED`이며, 동작하는 Python 3.8 이상이 없으면 `BLOCKED`로 끝나고 `PYTHON` 환경 변수로 인터프리터를 지정할 수 있다.
+
 ## 솔직한 범위
 
 - 설계 시점의 저빈도 작업(OPC-UA 도출은 타입당 한 번, 벤더 해석은 전달받은 구성 스냅샷당 한 번)이며, 런타임 데이터 경로가 아니다.
