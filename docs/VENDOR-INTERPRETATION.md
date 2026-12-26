@@ -118,5 +118,6 @@ The CLI records the export file's modification time as the acquisition time.
 
 ## If a live read is ever built
 
-Reading a running product's configuration — a Kepware Configuration API `GET`, for example — belongs
-here for the same reason the parse does. It is read-only, and it is not planned yet.
+Reading a running product's configuration, such as a Kepware Configuration API GET, belongs here for the same reason parsing does. It is read-only, and it is not planned yet.
+
+One live read of the plant's OPC UA servers does exist besides type browsing: `preflight` compares a mapping submission with the server it names. It sends Read and Browse only, stores no configuration, and interprets no vendor format.

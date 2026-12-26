@@ -46,6 +46,39 @@ java -jar target/mimir.jar ignition-score <export.json> <key.json> --product-ver
 
 `ignition-score`는 생성된 문서를 검증하고 정답 키(answer key)와 비교해 범주별 예상(expected)/일치(matched)/누락(missing)/초과(extra) 건수와 재현율(recall)·정밀도(precision)를 출력한다. `--details`는 개별 불일치 행을 표시한다.
 
+## 사전 점검(preflight)
+
+```bash
+java -jar target/mimir.jar preflight <submissionDir> <endpoint> <report.json> [--server <connection label>] [--keystore <client.p12>] [--server-certificate <server.der>]
+```
+
+Tyr가 내보내고 Bifrost가 승인하는 매핑 제출 폴더를 승인 전에 실행 중인 OPC UA 서버와 대조한다. 잘못된 주소는 어차피 누군가 고쳐야 한다. 이 점검은 그 오류를 라인이 아니라 승인 전에 찾는다.
+
+Read와 Browse만 보낸다. 값을 쓰거나 Method를 호출하지 않는다.
+
+| 코드 | 찾는 것 |
+| --- | --- |
+| `preflight.namespace` | 서버에 없는 네임스페이스 |
+| `preflight.node` | 노드가 없거나 Variable이 아님 |
+| `preflight.type` | 값의 자료형이 정의와 다름 |
+| `preflight.quality` | 상태가 Good이 아니거나 값이 없음 |
+| `preflight.stale` | 소스 시각이 매핑의 `maxAgeMs`보다 오래되었거나 소스 시각이 없음 |
+| `preflight.clock` | 서버 시계가 이 PC와 그 기준 이상 차이 남 |
+| `preflight.method` | Method가 없거나, 지정한 객체의 구성 요소가 아니거나, 실행할 수 없음 |
+| `preflight.method-inputs` | 선언된 입력이 다름(OPC 40450-1의 `SelectJoiningProcess` 포함) |
+| `preflight.certificate` | 서버가 제출물에 적힌 인증서를 하나도 제시하지 않음 |
+| `preflight.application-uri` | 애플리케이션 URI가 다름 |
+
+보고서는 JSON 형식이며 `proposal.json`의 SHA-256을 담는다. 이 값은 Bifrost 검증이 출력하는 값과 같아서 승인자가 어떤 제출물을 점검했는지 확인할 수 있다. 제출 뒤 바뀐 파일은 거부한다.
+
+`--keystore`를 생략하면 보안 없는 엔드포인트에 익명으로 붙는다. `--keystore`를 주면(PKCS12, 비밀번호는 환경 변수 `MIMIR_KEYSTORE_PASSWORD`) Basic256Sha256 SignAndEncrypt로 연결한다. 이때 제출물에 들어 있거나 `--server-certificate`로 지정한 서버 인증서만 신뢰한다.
+
+제출물에 서버가 여러 개 적혀 있으면 `--server`에 연결 라벨을 주어 하나를 고른다.
+
+종료 코드는 이상이 없으면 0, 이상을 찾으면 1, 점검을 진행할 수 없으면 2를 반환한다.
+
+PC 한 대에서 Bifrost 시뮬레이터를 상대로 가상 공구 100대(신호 500개, Method 100개)를 점검했을 때 약 3초가 걸렸다.
+
 ## 인수 게이트
 
 `scripts/run-mimir-gate.sh`는 Bifrost 시뮬레이터의 OPC-UA 서버를 기동하고, Mimir로 `MixerType`을 실시간 도출한 뒤, Bifrost의 `gates schema` jar를 실행해 게이트가 도출된 정의를 받아들여 승격하고 호환성을 깨는 재도출은 거부함을 증명한다. 공유 코드는 없다. 두 저장소는 빌드된 jar와 도출된 JSON 바이트로만 연동한다.
